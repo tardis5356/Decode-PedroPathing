@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Zenith.PedroPathing;
 
 import com.pedropathing.control.FilteredPIDFCoefficients;
 import com.pedropathing.control.PIDFCoefficients;
+import com.pedropathing.control.PredictiveBrakingCoefficients;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.FollowerConstants;
 import com.pedropathing.ftc.FollowerBuilder;
@@ -18,10 +19,11 @@ public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
             .mass(18.815)
             .headingPIDFCoefficients(new PIDFCoefficients(3, 0, 0.01, 0))
-            .translationalPIDFCoefficients(new PIDFCoefficients(0.3, 0, 0.04, 0))
+            .translationalPIDFCoefficients(new PIDFCoefficients(0.5, 0, 0.04, 0))
             .forwardZeroPowerAcceleration(-37.584)
             .lateralZeroPowerAcceleration(-72.743)
             .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.025,0.0,0.00001,0.6,0.01))
+//            .predictiveBrakingCoefficients(new PredictiveBrakingCoefficients(0.1, 0.057057, 0.002412))
             .centripetalScaling(0.0005);
     public static MecanumConstants driveConstants = new MecanumConstants()
             .maxPower(1)
@@ -45,7 +47,7 @@ public class Constants {
             .forwardEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
             .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.REVERSED);
 
-    public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1, 1);
+    public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1.5, 1);
 
     public static Follower createFollower(HardwareMap hardwareMap) {
         return new FollowerBuilder(followerConstants, hardwareMap)
