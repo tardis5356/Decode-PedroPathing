@@ -23,7 +23,6 @@ public class Constants {
             .forwardZeroPowerAcceleration(-37.584)
             .lateralZeroPowerAcceleration(-72.743)
             .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.025,0.0,0.00001,0.6,0.01))
-//            .predictiveBrakingCoefficients(new PredictiveBrakingCoefficients(0.1, 0.057057, 0.002412))
             .centripetalScaling(0.0005);
     public static MecanumConstants driveConstants = new MecanumConstants()
             .maxPower(1)
