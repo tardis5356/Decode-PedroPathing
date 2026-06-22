@@ -18,14 +18,17 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 public class Constants {
     public static FollowerConstants followerConstants = new FollowerConstants()
             .mass(18.815)
-            .headingPIDFCoefficients(new PIDFCoefficients(3, 0, 0.01, 0))
-            .translationalPIDFCoefficients(new PIDFCoefficients(0.5, 0, 0.04, 0))
-            .forwardZeroPowerAcceleration(-37.584)
-            .lateralZeroPowerAcceleration(-72.743)
-            .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.025,0.0,0.00001,0.6,0.01))
+            .headingPIDFCoefficients(new PIDFCoefficients(3, 0, 0.01, 0)) // might be pid
+//            .translationalPIDFCoefficients(new PIDFCoefficients(0.5, 0, 0.04, 0)) // PID
+//            .forwardZeroPowerAcceleration(-37.584) //PID
+//            .lateralZeroPowerAcceleration(-72.743) //PID
+//            .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.025,0.0,0.00001,0.6,0.01)) //PID
+//            .centripetalScaling(0.0005); //PID
 
-
-            .centripetalScaling(0.0005);
+            //PB
+            .predictiveBrakingCoefficients(new PredictiveBrakingCoefficients(0.08, 0.045074, 0.0026656))
+                //p: 0.05~0.3 --> increase if the robot wants to maximize holding strength and accuracy, decrease if the robot wants to be smoother or sooner deceleration
+            .centripetalScaling(0);
     public static MecanumConstants driveConstants = new MecanumConstants()
             .maxPower(1)
             .rightFrontMotorName("mFR")
@@ -48,7 +51,7 @@ public class Constants {
             .forwardEncoderDirection(GoBildaPinpointDriver.EncoderDirection.FORWARD)
             .strafeEncoderDirection(GoBildaPinpointDriver.EncoderDirection.REVERSED);
 
-    public static PathConstraints pathConstraints = new PathConstraints(0.99, 100, 1.5, 1);
+    public static PathConstraints pathConstraints = new PathConstraints(0.97 /*parametric end constraint*/, 100, 1, 1);
 
     public static Follower createFollower(HardwareMap hardwareMap) {
         return new FollowerBuilder(followerConstants, hardwareMap)
