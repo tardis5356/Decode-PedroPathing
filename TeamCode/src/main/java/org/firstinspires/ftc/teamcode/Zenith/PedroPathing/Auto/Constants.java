@@ -1,6 +1,5 @@
-package org.firstinspires.ftc.teamcode.Zenith.PedroPathing;
+package org.firstinspires.ftc.teamcode.Zenith.PedroPathing.Auto;
 
-import com.pedropathing.control.FilteredPIDFCoefficients;
 import com.pedropathing.control.PIDFCoefficients;
 import com.pedropathing.control.PredictiveBrakingCoefficients;
 import com.pedropathing.follower.Follower;

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Zenith.PedroPathing;
+package org.firstinspires.ftc.teamcode.Zenith.PedroPathing.Auto;
 
 import static com.pedropathing.math.MathFunctions.quadraticFit;
 
