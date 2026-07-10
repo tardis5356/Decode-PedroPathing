@@ -56,13 +56,13 @@ public class AutoTrajectories {
                         new BezierCurve(
                                 new Pose(60.000, 72.000),
                                 new Pose(48.000, 84.000),
-                                new Pose(18.000, 84.000)
+                                new Pose(30.000, 81.000)
                         )
                 )
                 .setTangentHeadingInterpolation()
                 .addPath(
                         new BezierLine(
-                                new Pose(18.000, 84.000),
+                                new Pose(30.000, 81.000),
                                 new Pose(45.000, 87.000)
                         )
                 )
@@ -70,5 +70,11 @@ public class AutoTrajectories {
                 .setReversed()
                 .build();
     }
-    }
+}
+
+
+
+
+
+
 

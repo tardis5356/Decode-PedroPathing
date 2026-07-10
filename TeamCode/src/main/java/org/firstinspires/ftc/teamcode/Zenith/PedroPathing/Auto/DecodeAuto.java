@@ -18,6 +18,9 @@ import com.seattlesolvers.solverslib.command.CommandScheduler;
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup;
 import com.seattlesolvers.solverslib.pedroCommand.FollowPathCommand;
 
+import org.firstinspires.ftc.teamcode.Zenith.PedroPathing.Subsystems.GlobalVariables;
+import org.firstinspires.ftc.teamcode.Zenith.PedroPathing.Subsystems.Turret;
+
 import java.util.Set;
 
 @Autonomous(name = "Decode Auto"
@@ -31,11 +34,14 @@ public class DecodeAuto extends OpMode {
 
 
     private Follower follower;
+    private Turret turret;
 
     @Override
     public void init() {
         CommandScheduler.getInstance().reset();
 follower = Constants.createFollower(hardwareMap);
+turret = new Turret(hardwareMap);
+        GlobalVariables.aColor = "blue";
 
     }
 
@@ -47,11 +53,13 @@ follower = Constants.createFollower(hardwareMap);
     @Override
     public void start() {
         follower.setStartingPose(new Pose(48, 9, Math.toRadians(180)));
+
+        AutoTrajectories trajectories = new AutoTrajectories(follower);
         CommandScheduler.getInstance().schedule(
                 new SequentialCommandGroup(
-                new FollowPathCommand(follower,AutoTrajectories.Cycle1),
-                        new FollowPathCommand(follower,AutoTrajectories.Cycle2),
-                        new FollowPathCommand(follower,AutoTrajectories.Cycle3)
+                new FollowPathCommand(follower,trajectories.Cycle1),
+                        new FollowPathCommand(follower,trajectories.Cycle2),
+                        new FollowPathCommand(follower,trajectories.Cycle3)
                 )
         );
     }
@@ -60,7 +68,7 @@ follower = Constants.createFollower(hardwareMap);
     public void loop() {
         CommandScheduler.getInstance().run();
         follower.update();
-
+turret.updateTurretTracking(follower, telemetry);
     }
 
 }

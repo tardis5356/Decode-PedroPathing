@@ -14,6 +14,7 @@ import static org.firstinspires.ftc.vision.apriltag.AprilTagGameDatabase.getCurr
 
 import static java.lang.Math.signum;
 
+import com.pedropathing.follower.Follower;
 import com.pedropathing.ftc.FTCCoordinates;
 import com.pedropathing.geometry.PedroCoordinates;
 import com.pedropathing.geometry.Pose;
@@ -98,7 +99,7 @@ public class Turret extends SubsystemBase {
 
         mT.setDirection(DcMotorSimple.Direction.REVERSE);
         mT.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
-//        mT.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+        mT.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
 
         //Run without encoder because we don't want to use the firmware PID controller
         mT.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
@@ -254,9 +255,9 @@ public class Turret extends SubsystemBase {
 
 
         // === GET ROBOT POSE FROM PEDRO LOCALIZER ===
-        double robotX = follower.    // Pedro stores raw doubles
-        double robotY = drive.localizer.y;
-        double robotHeadingRad = Math.toRadians(drive.localizer.heading);
+        double robotX = follower.getPose().getX();    // Pedro stores raw doubles
+        double robotY = follower.getPose().getY();
+        double robotHeadingRad = follower.getPose().getHeading();
 
         // === COMPUTE TURRET WORLD POSITION ===
         double turretFieldX =
@@ -272,8 +273,7 @@ public class Turret extends SubsystemBase {
                 Math.atan2(goalY - turretFieldY, goalX - turretFieldX) + Math.PI;
 
         // === CONVERT FIELD ANGLE → ROBOT-RELATIVE TURRET ANGLE ===
-        double desiredTurretOnBotAngleRAD =
-                wrapAngle(desiredFieldTurretAngleRAD - robotHeadingRad);
+        double desiredTurretOnBotAngleRAD = (desiredFieldTurretAngleRAD - robotHeadingRad) % (2 * Math.PI);
 
         // === LIMIT TO MAX TURRET ANGLE (avoid cable wrap) ===
         if (desiredTurretOnBotAngleRAD > Math.toRadians(MAX_TURRET_ANGLE_DEG)) {
@@ -291,6 +291,7 @@ public class Turret extends SubsystemBase {
                 Math.hypot(goalY - turretFieldY, goalX - turretFieldX);
 
         // === TELEMETRY ===
+        telemetry.addData("Desired Turret On Field Theta:", desiredFieldTurretAngleRAD);
         telemetry.addData("Turret Theta (deg) Current Error",
                 "%.2f   %.2f",
                 Math.toDegrees(getTurretThetaRAD()),
